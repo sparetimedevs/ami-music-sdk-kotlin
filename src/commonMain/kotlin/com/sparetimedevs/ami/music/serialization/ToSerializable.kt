@@ -65,9 +65,17 @@ public fun com.sparetimedevs.ami.music.data.kotlin.note.Note.toSerializable(): P
             )
         }
 
-        is com.sparetimedevs.ami.music.data.kotlin.note.Note.Chord -> TODO()
-        is com.sparetimedevs.ami.music.data.kotlin.note.Note.Rest -> TODO()
-        is com.sparetimedevs.ami.music.data.kotlin.note.Note.Unpitched -> TODO()
+        is com.sparetimedevs.ami.music.data.kotlin.note.Note.Chord -> {
+            TODO()
+        }
+
+        is com.sparetimedevs.ami.music.data.kotlin.note.Note.Rest -> {
+            TODO()
+        }
+
+        is com.sparetimedevs.ami.music.data.kotlin.note.Note.Unpitched -> {
+            TODO()
+        }
     }
 
 public fun com.sparetimedevs.ami.music.data.kotlin.note.NoteDuration.toSerializable(): NoteDuration =

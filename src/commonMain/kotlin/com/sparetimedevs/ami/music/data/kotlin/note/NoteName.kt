@@ -53,30 +53,82 @@ public enum class NoteName {
             validationIdentifier: ValidationIdentifier = NoValidationIdentifier,
         ): EitherNel<ValidationError, NoteName> =
             when (input) {
-                A_FLAT.name -> A_FLAT.right()
-                A.name -> A.right()
-                A_SHARP.name -> A_SHARP.right()
-                B_FLAT.name -> B_FLAT.right()
-                B.name -> B.right()
-                C.name -> C.right()
-                C_SHARP.name -> C_SHARP.right()
-                D_FLAT.name -> D_FLAT.right()
-                D.name -> D.right()
-                D_SHARP.name -> D_SHARP.right()
-                E_FLAT.name -> E_FLAT.right()
-                E.name -> E.right()
-                F.name -> F.right()
-                F_SHARP.name -> F_SHARP.right()
-                G_FLAT.name -> G_FLAT.right()
-                G.name -> G.right()
-                G_SHARP.name -> G_SHARP.right()
-                else ->
+                A_FLAT.name -> {
+                    A_FLAT.right()
+                }
+
+                A.name -> {
+                    A.right()
+                }
+
+                A_SHARP.name -> {
+                    A_SHARP.right()
+                }
+
+                B_FLAT.name -> {
+                    B_FLAT.right()
+                }
+
+                B.name -> {
+                    B.right()
+                }
+
+                C.name -> {
+                    C.right()
+                }
+
+                C_SHARP.name -> {
+                    C_SHARP.right()
+                }
+
+                D_FLAT.name -> {
+                    D_FLAT.right()
+                }
+
+                D.name -> {
+                    D.right()
+                }
+
+                D_SHARP.name -> {
+                    D_SHARP.right()
+                }
+
+                E_FLAT.name -> {
+                    E_FLAT.right()
+                }
+
+                E.name -> {
+                    E.right()
+                }
+
+                F.name -> {
+                    F.right()
+                }
+
+                F_SHARP.name -> {
+                    F_SHARP.right()
+                }
+
+                G_FLAT.name -> {
+                    G_FLAT.right()
+                }
+
+                G.name -> {
+                    G.right()
+                }
+
+                G_SHARP.name -> {
+                    G_SHARP.right()
+                }
+
+                else -> {
                     ValidationError(
                         "Note name can't be value $input",
                         validationErrorForProperty<NoteName>(),
                         validationIdentifier,
                     ).nel()
                         .left()
+                }
             }
     }
 }

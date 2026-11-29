@@ -61,16 +61,22 @@ public sealed interface Measure {
                 ), // TODO remove this default, and change order.
         ): Measure =
             when {
-                notesShouldBeInAccordanceWithTimeSignature(notes, timeSignature) ->
+                notesShouldBeInAccordanceWithTimeSignature(notes, timeSignature) -> {
                     CompleteMeasure(timeSignature, attributes, notes)
-                notesAreTooManyForTimeSignature(notes, timeSignature) ->
+                }
+
+                notesAreTooManyForTimeSignature(notes, timeSignature) -> {
                     OverfloodedMeasure(
                         timeSignature,
                         attributes,
                         notes /* TODO split notes */,
                         notes,
                     )
-                else -> IncompleteMeasure(timeSignature, attributes, notes)
+                }
+
+                else -> {
+                    IncompleteMeasure(timeSignature, attributes, notes)
+                }
             }
 
         private fun notesShouldBeInAccordanceWithTimeSignature(
