@@ -27,11 +27,10 @@ public data class ParseError(
     override val message: String,
 ) : DomainError
 
-// This would be used when we convert
-// a EitherNel<ValidationError, A>
-// into Either<AccumulatedValidationErrors, A>
-// something.validate()
-//   .mapLeft { AccumulatedValidationErrors(validationErrors = it) }
+/**
+ * All validation errors found in the input, accumulated instead of failing on the first one.
+ * Created from an `EitherNel<ValidationError, A>` by [asEitherWithAccumulatedValidationErrors].
+ */
 public data class AccumulatedValidationErrors(
     override val message: String,
     val validationErrors: NonEmptyList<ValidationError>,
