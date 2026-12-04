@@ -76,8 +76,9 @@ public fun com.sparetimedevs.ami.music.serialization.Measure.validate(
             this.attributes.validate(validationIdentifierForMeasure),
             this.notes
                 .withIndex()
-                .map { (index, note) -> validateNote(index, note, validationIdentifierForMeasure) }
-                .combineAllValidationErrors(),
+                .map { (noteIndex, note) ->
+                    validateNote(noteIndex, note, validationIdentifierForMeasure)
+                }.combineAllValidationErrors(),
         ) { attributes, notes ->
             Measure(attributes, notes)
         }
