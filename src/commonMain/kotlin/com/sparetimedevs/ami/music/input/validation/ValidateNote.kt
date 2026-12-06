@@ -121,13 +121,4 @@ public fun com.sparetimedevs.ami.music.serialization.Pitch.validate(
 public fun com.sparetimedevs.ami.music.serialization.Pitch.validate(
     index: Int,
     validationIdentifier: ValidationIdentifier = NoValidationIdentifier,
-): EitherNel<ValidationError, Pitch> =
-    ValidationIdentifierForPitchOfChord(index, validationIdentifier).let { validationIdentifierForPitchOfChord ->
-        Either.zipOrAccumulate(
-            NoteName.validate(this.noteName, validationIdentifierForPitchOfChord),
-            Octave.validate(this.octave, validationIdentifierForPitchOfChord),
-            Semitones.validate(this.alter, validationIdentifierForPitchOfChord),
-        ) { noteName, octave, alter ->
-            Pitch(noteName, octave, alter)
-        }
-    }
+): EitherNel<ValidationError, Pitch> = validate(ValidationIdentifierForPitchOfChord(index, validationIdentifier))
