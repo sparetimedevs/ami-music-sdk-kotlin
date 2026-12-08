@@ -17,12 +17,11 @@
 package com.sparetimedevs.ami.music.serialization
 
 /**
- * `score.toSerializable()` why do we need this? Because even if you have the possibility to use common
- * data models, when making a request from client to service. The common data models need to be
- * converted to input models. They are input to the service being called. And the input needs to be
- * validated in that service.
+ * Converts the common data models to the serializable (input) models.
  *
- * Think for instance of the use case of a web client application and a backend service.
+ * Even when client and service share the common data models, a client sends serializable models in
+ * a request. The service has to validate that input before turning it into common data models,
+ * for instance in a web client application talking to a backend service.
  */
 public fun com.sparetimedevs.ami.music.data.kotlin.score.Score.toSerializable(): Score =
     Score(
