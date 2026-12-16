@@ -29,7 +29,7 @@ public fun <A> EitherNel<ValidationError, A>.asEitherWithAccumulatedValidationEr
         AccumulatedValidationErrors(
             message =
                 ACCUMULATED_VALIDATION_ERRORS_MESSAGE_PREFIX +
-                    it.map { validationError -> validationError.message }.joinToString(),
+                    it.joinToString { validationError -> validationError.message },
             validationErrors = it,
         )
     }
