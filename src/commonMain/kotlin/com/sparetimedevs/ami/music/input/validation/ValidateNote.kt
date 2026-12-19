@@ -41,27 +41,27 @@ public fun validateNote(
     index: Int,
     input: Any,
     validationIdentifier: ValidationIdentifier = NoValidationIdentifier,
-): EitherNel<ValidationError, Note> =
-    ValidationIdentifierForNote(index, validationIdentifier).let { validationIdentifierForNote ->
-        when (input) {
-            is com.sparetimedevs.ami.music.serialization.Pitched -> {
-                input.validate(validationIdentifierForNote)
-            }
+): EitherNel<ValidationError, Note> {
+    val validationIdentifierForNote = ValidationIdentifierForNote(index, validationIdentifier)
+    return when (input) {
+        is com.sparetimedevs.ami.music.serialization.Pitched -> {
+            input.validate(validationIdentifierForNote)
+        }
 
-            is com.sparetimedevs.ami.music.serialization.Chord -> {
-                input.validate(validationIdentifierForNote)
-            }
+        is com.sparetimedevs.ami.music.serialization.Chord -> {
+            input.validate(validationIdentifierForNote)
+        }
 
-            // TODO add Unpitched, Rest
-            else -> {
-                ValidationError(
-                    "Note can't be of type ${input::class.simpleName}",
-                    validationErrorForProperty<Note>(),
-                    validationIdentifierForNote,
-                ).leftNel()
-            }
+        // TODO add Unpitched, Rest
+        else -> {
+            ValidationError(
+                "Note can't be of type ${input::class.simpleName}",
+                validationErrorForProperty<Note>(),
+                validationIdentifierForNote,
+            ).leftNel()
         }
     }
+}
 
 public fun com.sparetimedevs.ami.music.serialization.Pitched.validate(
     validationIdentifier: ValidationIdentifier = NoValidationIdentifier,
