@@ -41,4 +41,21 @@ class OctaveTest {
                 NoValidationIdentifier,
             ).nel()
     }
+
+    @Test
+    fun `validate should yield validation error for number greater than maximum`() {
+        val input = 13
+        Octave.validate(input) shouldBeLeft
+            ValidationError(
+                "Octave can't be greater than 12, the input was 13",
+                validationErrorForProperty<Octave>(),
+                NoValidationIdentifier,
+            ).nel()
+    }
+
+    @Test
+    fun `validate should accept the minimum and maximum octave`() {
+        Octave.validate(-12) shouldBeRight Octave.unsafeCreate(-12)
+        Octave.validate(12) shouldBeRight Octave.unsafeCreate(12)
+    }
 }
