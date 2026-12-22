@@ -70,19 +70,20 @@ public fun com.sparetimedevs.ami.music.serialization.Part.validate(
 public fun com.sparetimedevs.ami.music.serialization.Measure.validate(
     index: Int,
     validationIdentifier: ValidationIdentifier = NoValidationIdentifier,
-): EitherNel<ValidationError, Measure> =
-    ValidationIdentifierForMeasure(index, validationIdentifier).let { validationIdentifierForMeasure ->
-        Either.zipOrAccumulate(
-            this.attributes.validate(validationIdentifierForMeasure),
-            this.notes
-                .withIndex()
-                .map { (noteIndex, note) ->
-                    validateNote(noteIndex, note, validationIdentifierForMeasure)
-                }.combineAllValidationErrors(),
-        ) { attributes, notes ->
-            Measure(attributes, notes)
-        }
+): EitherNel<ValidationError, Measure> {
+    val validationIdentifierForMeasure = ValidationIdentifierForMeasure(index, validationIdentifier)
+
+    return Either.zipOrAccumulate(
+        this.attributes.validate(validationIdentifierForMeasure),
+        this.notes
+            .withIndex()
+            .map { (noteIndex, note) ->
+                validateNote(noteIndex, note, validationIdentifierForMeasure)
+            }.combineAllValidationErrors(),
+    ) { attributes, notes ->
+        Measure(attributes, notes)
     }
+}
 
 public fun com.sparetimedevs.ami.music.serialization.MeasureAttributes?.validate(
     validationIdentifier: ValidationIdentifier = NoValidationIdentifier,
