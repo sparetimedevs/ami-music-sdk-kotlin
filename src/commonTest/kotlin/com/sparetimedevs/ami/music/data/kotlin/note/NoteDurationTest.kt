@@ -22,6 +22,7 @@ import com.sparetimedevs.ami.core.validation.ValidationError
 import com.sparetimedevs.ami.core.validation.validationErrorForProperty
 import io.kotest.assertions.arrow.core.shouldBeLeft
 import io.kotest.assertions.arrow.core.shouldBeRight
+import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 
 class NoteDurationTest {
@@ -55,5 +56,11 @@ class NoteDurationTest {
                 validationErrorForProperty<NoteDuration>(),
                 NoValidationIdentifier,
             ).nel()
+    }
+
+    @Test
+    fun `value of a double dotted quarter should be one and three quarters of a quarter`() {
+        // The first dot adds half of the note value, the second dot adds half of the first dot.
+        NoteDuration(NoteValue.QUARTER, NoteModifier.DOUBLE_DOTTED).value shouldBe 0.4375
     }
 }
