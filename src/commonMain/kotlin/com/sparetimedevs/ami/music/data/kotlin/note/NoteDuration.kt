@@ -19,6 +19,8 @@ package com.sparetimedevs.ami.music.data.kotlin.note
 import arrow.core.EitherNel
 import arrow.core.left
 import arrow.core.nel
+import arrow.core.raise.either
+import arrow.core.raise.ensureNotNull
 import arrow.core.right
 import com.sparetimedevs.ami.core.validation.NoValidationIdentifier
 import com.sparetimedevs.ami.core.validation.ValidationError
@@ -655,78 +657,13 @@ public enum class NoteValue(
             input: String,
             validationIdentifier: ValidationIdentifier = NoValidationIdentifier,
         ): EitherNel<ValidationError, NoteValue> =
-            when (input) {
-                MAXIMA.name -> {
-                    MAXIMA.right()
-                }
-
-                LONG.name -> {
-                    LONG.right()
-                }
-
-                DOUBLE_WHOLE.name -> {
-                    DOUBLE_WHOLE.right()
-                }
-
-                WHOLE.name -> {
-                    WHOLE.right()
-                }
-
-                HALF.name -> {
-                    HALF.right()
-                }
-
-                QUARTER.name -> {
-                    QUARTER.right()
-                }
-
-                _8TH.name -> {
-                    _8TH.right()
-                }
-
-                _16TH.name -> {
-                    _16TH.right()
-                }
-
-                _32ND.name -> {
-                    _32ND.right()
-                }
-
-                _64TH.name -> {
-                    _64TH.right()
-                }
-
-                _128TH.name -> {
-                    _128TH.right()
-                }
-
-                _256TH.name -> {
-                    _256TH.right()
-                }
-
-                _512TH.name -> {
-                    _512TH.right()
-                }
-
-                _1024TH.name -> {
-                    _1024TH.right()
-                }
-
-                _2048TH.name -> {
-                    _2048TH.right()
-                }
-
-                _4096TH.name -> {
-                    _4096TH.right()
-                }
-
-                else -> {
+            either {
+                ensureNotNull(entries.find { it.name == input }) {
                     ValidationError(
                         "Note value can't be value $input",
                         validationErrorForProperty<NoteDuration>(),
                         validationIdentifier,
                     ).nel()
-                        .left()
                 }
             }
     }
@@ -752,50 +689,13 @@ public enum class NoteModifier(
             input: String,
             validationIdentifier: ValidationIdentifier = NoValidationIdentifier,
         ): EitherNel<ValidationError, NoteModifier> =
-            when (input) {
-                NONE.name -> {
-                    NONE.right()
-                }
-
-                DOTTED.name -> {
-                    DOTTED.right()
-                }
-
-                DOUBLE_DOTTED.name -> {
-                    DOUBLE_DOTTED.right()
-                }
-
-                TRIPLE_DOTTED.name -> {
-                    TRIPLE_DOTTED.right()
-                }
-
-                QUADRUPLE_DOTTED.name -> {
-                    QUADRUPLE_DOTTED.right()
-                }
-
-                QUINTUPLE_DOTTED.name -> {
-                    QUINTUPLE_DOTTED.right()
-                }
-
-                SEXTUPLE_DOTTED.name -> {
-                    SEXTUPLE_DOTTED.right()
-                }
-
-                SEPTUPLE_DOTTED.name -> {
-                    SEPTUPLE_DOTTED.right()
-                }
-
-                OCTUPLE_DOTTED.name -> {
-                    OCTUPLE_DOTTED.right()
-                }
-
-                else -> {
+            either {
+                ensureNotNull(entries.find { it.name == input }) {
                     ValidationError(
                         "Note modifier can't be value $input",
                         validationErrorForProperty<NoteDuration>(),
                         validationIdentifier,
                     ).nel()
-                        .left()
                 }
             }
     }
