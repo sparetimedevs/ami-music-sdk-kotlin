@@ -48,6 +48,16 @@ class NoteDurationTest {
     }
 
     @Test
+    fun `validate should work with the value of every combination of note value and modifier`() {
+        NoteValue.entries.forEach { noteValue ->
+            NoteModifier.entries.forEach { modifier ->
+                NoteDuration.validate(noteValue.value * modifier.value) shouldBeRight
+                    NoteDuration(noteValue, modifier)
+            }
+        }
+    }
+
+    @Test
     fun `validate should yield validation error for invalid value`() {
         NoteDuration.validate(1.23456789) shouldBeLeft
             ValidationError(
